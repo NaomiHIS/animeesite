@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatrixTV — Смотри аниме онлайн</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="navigate('home')">
+      <div class="logo-icon">M</div>
+      <span class="logo-text">MatrixTV</span>
+    </div>
+    <div class="navbar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Поиск аниме..." oninput="debounceSearch()">
+    </div>
+    <div class="navbar-actions" id="navActions"></div>
+  </nav>
+
+  <!-- User dropdown -->
+  <div class="user-dropdown" id="userDropdown"></div>
+
+  <!-- Main content -->
+  <div class="main-content" id="app"></div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('authModal')">&times;</button>
+      <h2 id="authTitle">Вход</h2>
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchAuthTab('login')">Вход</button>
+        <button class="modal-tab" onclick="switchAuthTab('register')">Регистрация</button>
+      </div>
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div id="authFields"></div>
+        <div class="form-error" id="authError"></div>
+        <button type="submit" class="btn btn-primary form-submit" id="authSubmitBtn">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
